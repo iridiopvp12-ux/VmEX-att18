@@ -65,7 +65,7 @@ class AdminWindow:
         if self.config and ActualAuthManager is not None:
             try:
                 # O runtime usa o 'ActualAuthManager' importado no bloco 'else'
-                self.auth_manager = ActualAuthManager(self.config.db_path, self.config.admin_user)
+                self.auth_manager = ActualAuthManager(self.config.db_usuarios_path, self.config.admin_user)
             except Exception as e:
                 sg.popup_error(f"Erro crítico ao inicializar AuthManager na AdminWindow:\n{e}", title="Erro Auth")
                 # auth_manager permanece None
@@ -326,7 +326,7 @@ class AdminWindow:
 # Bloco para teste (opcional)
 if __name__ == '__main__':
     class MockConfig:
-        db_path = Path(__file__).parent.parent.parent / 'database_usuarios.json'
+        db_usuarios_path = Path(__file__).parent.parent.parent / 'database_usuarios.json'
         admin_user = 'admin'
         font_family = 'Segoe UI'
         theme_definition = {'BACKGROUND': '#1E1E1E', 'TEXT': '#E0E0E0', 'INPUT': '#2C2C2C'}
